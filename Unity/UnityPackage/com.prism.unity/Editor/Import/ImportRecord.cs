@@ -20,6 +20,8 @@ namespace Prism.Unity.Editor
         [JsonProperty("sourcePath")] public string SourcePath;
         [JsonProperty("location")] public string Location;
         [JsonProperty("assetPath")] public string AssetPath;
+        /// <summary>Texture files the version carried next to its model, copied to &lt;product&gt;/Textures/ (null: none).</summary>
+        [JsonProperty("textures", NullValueHandling = NullValueHandling.Ignore)] public List<string> Textures;
         [JsonProperty("importedBy")] public string ImportedBy;
         [JsonProperty("importedAt")] public string ImportedAt;
 

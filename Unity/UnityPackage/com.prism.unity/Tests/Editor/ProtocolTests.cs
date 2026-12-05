@@ -17,7 +17,7 @@ namespace Prism.Unity.Editor.Tests
 
             var ok = LineCodec.DecodeResponse(File.ReadAllText(TestPaths.ProtocolFixture("response_ok.json")));
             Assert.IsTrue(ok.Ok);
-            Assert.AreEqual("v2.1.2.1", (string)ok.Result["prismVersion"]);
+            Assert.AreEqual("v2.1.4.3", (string)ok.Result["prismVersion"]);
 
             var err = LineCodec.DecodeResponse(File.ReadAllText(TestPaths.ProtocolFixture("response_error.json")));
             Assert.IsFalse(err.Ok);

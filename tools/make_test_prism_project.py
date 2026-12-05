@@ -1,7 +1,7 @@
 """Creates the Prism test project used by the integration and E2E tests.
 
 Run with Prism's Python:
-    "C:\\Program Files\\Prism2\\Python313\\python.exe" tools/make_test_prism_project.py ["<target folder>"]
+    "C:\\Program Files\\Prism Pipeline\\v2.1.4\\Python313\\python.exe" tools/make_test_prism_project.py ["<target folder>"]
 
 Default target: %USERPROFILE%\\PrismUnityTest Project (the space is intentional).
 Creates assets Props/Lotus, Props/Çay Bardağı and Scenes/MeditationRoom, and publishes
@@ -15,7 +15,10 @@ import sys
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIXTURES = os.path.join(REPO, "Unity", "UnityPackage", "com.prism.unity", "Tests", "Editor", "Fixtures~")
-PRISM_ROOT = os.environ.get("PRISM_ROOT", r"C:\Program Files\Prism2")
+sys.path.insert(0, os.path.join(REPO, "Unity", "Scripts"))
+from prism_root import find_prism_root  # noqa: E402
+
+PRISM_ROOT = find_prism_root()
 sys.path.insert(0, os.path.join(PRISM_ROOT, "Scripts"))
 
 import PrismCore  # noqa: E402

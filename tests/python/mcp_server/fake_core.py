@@ -48,7 +48,7 @@ class FakeCore(object):
     def __init__(self, root=None):
         self.root = root or tempfile.mkdtemp(prefix="prism_mcp_fake_")
         self.prismArgs = ["noUI"]
-        self.version = "v2.1.2.1"
+        self.version = "v2.1.4.3"
         self.config = {"globals": {"username": "Ayse Kaya", "username_abbreviation": "aka", "current project": ""}}
         self.prismIni = ""
         self.projectName = ""

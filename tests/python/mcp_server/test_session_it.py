@@ -15,7 +15,7 @@ class SessionIntegrationTests(unittest.TestCase):
     def test_real_status(self):
         r = call(self.session, "status")
         self.assertTrue(r["ok"], r)
-        self.assertEqual(r["result"]["prismVersion"], "v2.1.2.1")
+        self.assertEqual(r["result"]["prismVersion"], "v2.1.4.3")
         self.assertTrue(r["result"]["user"])
 
     def test_set_project_to_test_project_leaves_global_choice(self):

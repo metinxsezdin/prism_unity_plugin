@@ -53,6 +53,11 @@ List what this Unity project imported from Prism.
 
 ### prism_import
 Import a product version into `Assets/Prism/<entity>/<product>/<product>.<ext>`.
+- **Textures:** Image files next to the model in the version folder (`.png .jpg .tga .tif .exr .psd`) are copied first to
+  `Assets/Prism/<entity>/<product>/Textures/` and bound to the model's materials by name: `_AlbedoTransparency` /
+  `_BaseColor` / `_BaseMap` / `_Albedo` → base map, `_MetallicSmoothness` → metallic + smoothness (alpha), `_Normal` →
+  normal map, `_AO` / `_Occlusion` → occlusion, `_Emission` → emission (URP Lit names). A texture set whose name matches
+  the material (without `_mat`) wins; a folder with one set is used for every material. `record.textures` lists them.
 - **Arguments:** `entity`, `product`, optional `version` (`latest` by default; also `master` or `v0002`), optional `confirm`.
 - **Re-import:** Importing an already imported product updates it in place. The asset GUID, material remaps, prefab links and
   scene placement are kept.
@@ -133,6 +138,7 @@ Every imported product gets a package next to its model in `Assets/Prism/<entity
 | File | What it is | Who owns it |
 |---|---|---|
 | `<product>.fbx` | The model from Prism | Prism (overwritten on update) |
+| `Textures/*` | The texture files of the version, bound to the model's materials | Prism (overwritten on update) |
 | `<product>.prefab` | Prefab variant of the model | The team: created once, never overwritten. Add colliders, scripts and materials here. |
 | `<product>.asset` | Definition (ScriptableObject) | The team: Prism fields are refreshed on update, every other field is kept. |
 | `<product>_thumb.png` | Thumbnail from Prism's preview, else a rendered frame | Prism (rewritten on update) |

@@ -17,8 +17,8 @@ class SessionToolsTests(unittest.TestCase):
         r = call(self.session, "status")
         self.assertTrue(r["ok"], r)
         status = r["result"]
-        self.assertEqual(status["prismVersion"], "v2.1.2.1")
-        self.assertEqual(status["teamVersion"], "v2.1.2.1")
+        self.assertEqual(status["prismVersion"], "v2.1.4.3")
+        self.assertEqual(status["teamVersion"], "v2.1.4.3")
         self.assertEqual(status["user"], "Ayse Kaya")
         self.assertEqual(status["userAbbreviation"], "aka")
         self.assertIn("serverVersion", status)
@@ -29,7 +29,7 @@ class SessionToolsTests(unittest.TestCase):
         self.core.version = "v2.1.3"
         warning = call(self.session, "status")["result"]["warning"]
         self.assertIn("v2.1.3", warning)
-        self.assertIn("v2.1.2.1", warning)
+        self.assertIn("v2.1.4.3", warning)
 
     def test_status_without_user_is_needs_input(self):
         self.core.config["globals"]["username"] = ""

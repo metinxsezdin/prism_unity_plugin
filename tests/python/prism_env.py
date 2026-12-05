@@ -6,7 +6,10 @@ Only modules that import Prism or Qt (the Prism_Unity_* plugin files) need this.
 import os
 import sys
 
-PRISM_ROOT = os.environ.get("PRISM_ROOT", r"C:\Program Files\Prism2")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "Unity", "Scripts"))
+from prism_root import find_prism_root  # noqa: E402
+
+PRISM_ROOT = find_prism_root()
 
 _paths = [
     os.path.join(PRISM_ROOT, "Scripts"),

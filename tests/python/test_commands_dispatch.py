@@ -7,7 +7,7 @@ from unity_bridge.protocol import BridgeError
 
 
 class PingCore(FakeCore):
-    version = "v2.1.2.1"
+    version = "v2.1.4.3"
 
     def __init__(self):
         super().__init__()
@@ -39,7 +39,7 @@ class DispatchTests(unittest.TestCase):
     def test_ping_result(self):
         resp = self.cmds.dispatch(req("ping"))
         self.assertTrue(resp["ok"])
-        self.assertEqual(resp["result"], {"prismVersion": "v2.1.2.1", "checkImportVersions": False})
+        self.assertEqual(resp["result"], {"prismVersion": "v2.1.4.3", "checkImportVersions": False})
 
     def test_dispatch_headless_wraps_noninteractive(self):
         self.cmds.dispatch(req("ping", interactive=False))

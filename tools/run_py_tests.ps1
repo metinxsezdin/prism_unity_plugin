@@ -5,7 +5,8 @@
 param([string]$Pattern = "test_*.py")
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent $PSScriptRoot
-$python = if ($env:PRISM_UNITY_PYTHON) { $env:PRISM_UNITY_PYTHON } else { "C:\Program Files\Prism2\Python313\python.exe" }
+. (Join-Path $PSScriptRoot "PrismRoot.ps1")
+$python = if ($env:PRISM_UNITY_PYTHON) { $env:PRISM_UNITY_PYTHON } else { Join-Path (Find-PrismRoot) "Python313\python.exe" }
 $env:PYTHONIOENCODING = "utf-8"
 $env:PRISM_UNITY_REPO = $repo
 $boot = "import os,sys,unittest; r=os.environ['PRISM_UNITY_REPO']; " +

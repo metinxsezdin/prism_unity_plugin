@@ -9,7 +9,8 @@ $cfg = Join-Path $env:USERPROFILE "Documents\Prism2\PluginPaths.json"
 if (-not (Test-Path $cfg)) { throw "Prism plugin config not found: $cfg" }
 
 if (-not (Test-Path "$cfg.bak")) { Copy-Item $cfg "$cfg.bak" }  # keep the first, pre-deploy backup
-$python = "C:\Program Files\Prism2\Python313\python.exe"
+. (Join-Path $PSScriptRoot "PrismRoot.ps1")
+$python = Join-Path (Find-PrismRoot) "Python313\python.exe"
 $action = if ($Remove) { "remove" } else { "add" }
 & $python (Join-Path $PSScriptRoot "plugin_paths.py") $cfg $pluginDir $action
 exit $LASTEXITCODE

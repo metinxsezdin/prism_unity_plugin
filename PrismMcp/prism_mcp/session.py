@@ -8,7 +8,7 @@ from unity_bridge.protocol import BridgeError
 
 from . import audit, prefs
 
-TEAM_PRISM_VERSION = "v2.1.2.1"
+TEAM_PRISM_VERSION = "v2.1.4.3"
 
 
 @contextlib.contextmanager

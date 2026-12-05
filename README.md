@@ -4,11 +4,12 @@ A Unity integration for [Prism Pipeline](https://github.com/PrismPipeline/Prism)
 
 Everything can be done from a **Prism** menu in the Unity editor, or by Claude through Unity MCP.
 
-Tested on Windows 11 with Prism 2.1.2.1 and Unity 6000.5.6f1 (URP).
+Tested on Windows 11 with Prism 2.1.4.3 and Unity 6000.5.6f1 / 6000.7 (URP).
 
 ## What it does
 
 - **Import products.** Bring any version of a Prism product (`.fbx`, `.obj`, `.abc`) into `Assets/Prism/<entity>/<product>/`. The path never contains a version number.
+  - Texture files published next to the model (e.g. a Substance "Unity URP" export) come along into `Textures/` and are bound to the model's URP Lit materials by name (`_AlbedoTransparency`, `_MetallicSmoothness`, `_Normal`, `_AO`, `_Emission`).
 - **Update in place.**
   - A new version overwrites the same file and keeps its `.meta`.
   - Material remaps, prefab links and scene placement survive the update.
@@ -67,7 +68,9 @@ Unity editor                                   Prism process (Python + Qt)
 ## Requirements
 
 - Windows
-- Prism Pipeline 2.1.x installed in `C:\Program Files\Prism2`
+- Prism Pipeline 2.1.4.3 (the team's version). It is found automatically in its installer's folder
+  (`C:\Program Files\Prism Pipeline\v2.1.4`, the newest `v*` there wins), else in the old `C:\Program Files\Prism2`;
+  the `PRISM_ROOT` environment variable overrides both.
 - Unity 6000.5 with URP
 - For Claude in Unity: the Unity AI Assistant package (`com.unity.ai.assistant`) in the Unity project and the `unity-mcp` server in your Claude client
 - For Claude in Prism without Unity: Claude Code (the Prism MCP, see [Prism MCP](#prism-mcp-claude-without-unity))
@@ -79,9 +82,9 @@ Unity editor                                   Prism process (Python + Qt)
 Clone the repository, then double-click **`Install.bat`** in its root. It:
 - registers the `Unity/` folder (the Prism plugin) with Prism,
 - adds the Prism MCP to Claude Code for your Windows user,
-- checks that the Prism MCP can start Prism, and ends with a line such as `Prism MCP OK: Prism v2.1.2.1, user Ayşe, 3 projects`.
+- checks that the Prism MCP can start Prism, and ends with a line such as `Prism MCP OK: Prism v2.1.4.3, user Ayşe, 3 projects`.
 
-It is safe to run again. `Uninstall.bat` undoes it. If Prism is not in `C:\Program Files\Prism2`, it asks for the folder once
+It is safe to run again. `Uninstall.bat` undoes it. If Prism is not found (see Requirements), it asks for the folder once
 (or run `tools\install.ps1 -PrismRoot D:\Prism2`). If it says Prism's settings were not found, start Prism once and run it again.
 
 Developers can register only the plugin with `tools\deploy_dev.ps1`: it adds `Unity/` to `%USERPROFILE%\Documents\Prism2\PluginPaths.json`. A backup of the original is kept as `PluginPaths.json.bak`, and `tools\deploy_dev.ps1 -Remove` undoes the change.
@@ -101,7 +104,7 @@ You can also add the same folder from the plugins section of Prism's settings.
 
 The packages are copies, not links to this repository, so the project works on machines without the plugin, and they go into Git with the project. To upgrade, run step 2 again. When the plugin on a machine is newer than the copy in the project, Unity says so in the Console and on Project Settings → Prism. Bump `version` in a package's `package.json` whenever you change it, so the warning can tell. Removing the integration in Prism removes `com.prism.unity` only; `com.prism.assets` stays because game code and the definitions use its types.
 
-If Prism is installed somewhere else, set the path once in Unity: `EditorPrefs.SetString("PrismUnity.PrismRoot", @"D:\Prism2")`.
+Unity finds Prism the same way as `Install.bat` (see Requirements). If Prism is installed somewhere else, set the path once in Unity: `EditorPrefs.SetString("PrismUnity.PrismRoot", @"D:\Prism2")`.
 
 ### 3. Version control
 
@@ -236,7 +239,7 @@ Rules it follows:
 - Switching project switches only Claude; your own Prism keeps its project unless you ask Claude to change that too.
 - Every change is logged in `Documents\Prism2\PrismMcp.log`.
 
-Everyone on the team uses Prism **2.1.2.1**; the Prism MCP is written and tested against that version and warns on another one.
+Everyone on the team uses Prism **2.1.4.3**; the Prism MCP is written and tested against that version and warns on another one.
 After a `git pull`, restart your Claude Code session to load the new tools; running `Install.bat` again is not needed.
 
 [`PrismMcp/TOOLS.md`](PrismMcp/TOOLS.md) documents every tool, argument and error code.
@@ -281,7 +284,7 @@ tools\run_all_tests.ps1 -E2E              # everything
 ```
 
 **What the end-to-end tests need**
-- **A test Prism project:** create it with `"C:\Program Files\Prism2\Python313\python.exe" tools\make_test_prism_project.py`. It goes to `%USERPROFILE%\PrismUnityTest Project` by default.
+- **A test Prism project:** create it with `"C:\Program Files\Prism Pipeline\v2.1.4\Python313\python.exe" tools\make_test_prism_project.py`. It goes to `%USERPROFILE%\PrismUnityTest Project` by default.
 - **No windows:** during these tests any Prism window that tries to open fails the test (`PRISM_UNITY_FAIL_ON_DIALOG=1`). That's how "Claude never opens a window" is verified.
 - **Test FBX files:** they are generated with Blender 4.5: `blender -b --factory-startup -P fixtures/make_fbx.py -- <output folder>`.
 

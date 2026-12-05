@@ -45,7 +45,7 @@ class ServerIntegrationTests(unittest.TestCase):
         self.assertEqual(len(messages[1]["result"]["tools"]), 27)
         status = json.loads(messages[2]["result"]["content"][0]["text"])
         self.assertTrue(status["ok"], status)
-        self.assertEqual(status["result"]["prismVersion"], "v2.1.2.1")
+        self.assertEqual(status["result"]["prismVersion"], "v2.1.4.3")
 
     def test_subprocess_turkish_entity(self):
         out, err = _session(
@@ -59,7 +59,7 @@ class ServerIntegrationTests(unittest.TestCase):
     def test_check_exit_code_zero(self):
         proc = subprocess.run([PYTHON, SERVER, "--check"], capture_output=True, timeout=300, env=_env())
         self.assertEqual(proc.returncode, 0, proc.stderr)
-        self.assertTrue(proc.stdout.decode("utf-8").startswith("Prism MCP OK: Prism v2.1.2.1"), proc.stdout)
+        self.assertTrue(proc.stdout.decode("utf-8").startswith("Prism MCP OK: Prism v2.1.4.3"), proc.stdout)
 
 
 if __name__ == "__main__":

@@ -66,7 +66,9 @@ def main():
         sys.stderr.write(problem + "\n")
         return EXIT_PROJECT_UNREACHABLE
 
-    prism_root = env.get("PRISM_ROOT") or r"C:\Program Files\Prism2"
+    from prism_root import find_prism_root  # this folder is on sys.path (the launcher's own directory)
+
+    prism_root = find_prism_root(env)
     sys.path.insert(0, os.path.join(prism_root, "Scripts"))
     import PrismCore  # noqa: E402  (adds Prism's library paths)
     from qtpy.QtCore import QObject, QThread, QTimer, Qt, Signal

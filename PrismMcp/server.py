@@ -4,7 +4,8 @@ Run with Prism's Python:
     "<PrismRoot>\\Python313\\python.exe" PrismMcp\\server.py           (MCP over stdin/stdout)
     "<PrismRoot>\\Python313\\python.exe" PrismMcp\\server.py --check   (one-line health check)
 
-Environment: PRISM_ROOT (default C:\\Program Files\\Prism2), PRISM_MCP_AUDIT_LOG (default Documents\\Prism2\\PrismMcp.log).
+Environment: PRISM_ROOT (default: the newest C:\\Program Files\\Prism Pipeline\\v*, else C:\\Program Files\\Prism2),
+PRISM_MCP_AUDIT_LOG (default Documents\\Prism2\\PrismMcp.log).
 """
 
 import importlib
@@ -13,7 +14,10 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-PRISM_ROOT = os.environ.get("PRISM_ROOT", r"C:\Program Files\Prism2")
+sys.path.insert(0, os.path.join(REPO, "Unity", "Scripts"))
+from prism_root import find_prism_root  # noqa: E402
+
+PRISM_ROOT = find_prism_root()
 
 # Prism's embedded Python ignores PYTHONPATH (python313._pth), so the paths are added here.
 for _p in reversed([

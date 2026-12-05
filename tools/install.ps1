@@ -23,7 +23,8 @@ function Test-PrismRoot([string]$root) {
 }
 
 # --- Prism ---------------------------------------------------------------------------------
-if (-not $PrismRoot) { $PrismRoot = if ($env:PRISM_ROOT) { $env:PRISM_ROOT } else { "C:\Program Files\Prism2" } }
+. (Join-Path $PSScriptRoot "PrismRoot.ps1")
+if (-not $PrismRoot) { $PrismRoot = Find-PrismRoot }
 if (-not (Test-PrismRoot $PrismRoot)) {
     if ($NoPause) { Finish 1 "Prism was not found at $PrismRoot. Run again with -PrismRoot <the Prism folder>." }
     $PrismRoot = Read-Host "Prism was not found at $PrismRoot. Enter the Prism folder (the one with Prism.exe)"

@@ -85,7 +85,10 @@ namespace Prism.Unity.Editor
                         changes.ToJson());
             }
 
-            EnsureFolder(Path.GetDirectoryName(target).Replace('\\', '/'));
+            var productFolder = Path.GetDirectoryName(target).Replace('\\', '/');
+            EnsureFolder(productFolder);
+            // Textures first: the model's import binds them to its materials (PrismMaterialPostprocessor).
+            var textures = ProductTextures.CopyFromVersion(v.FilePath, productFolder);
             CopyAtomically(v.FilePath, targetFull);
             AssetDatabase.ImportAsset(target, ImportAssetOptions.ForceUpdate | ImportAssetOptions.ForceSynchronousImport);
 
@@ -99,6 +102,7 @@ namespace Prism.Unity.Editor
                 SourcePath = v.FilePath.Replace('\\', '/'),
                 Location = v.Location,
                 AssetPath = target,
+                Textures = textures.Count > 0 ? textures : null,
                 ImportedBy = Environment.UserName,
                 ImportedAt = DateTime.UtcNow.ToString("o"),
             };
@@ -116,7 +120,7 @@ namespace Prism.Unity.Editor
         }
 
         /// <summary>Copy next to the project (same volume), then swap into place in one step.</summary>
-        static void CopyAtomically(string source, string targetFull)
+        internal static void CopyAtomically(string source, string targetFull)
         {
             var staging = Path.Combine(PrismSettings.ProjectRoot, "Temp", "PrismUnity");
             Directory.CreateDirectory(staging);

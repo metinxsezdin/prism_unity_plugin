@@ -44,7 +44,7 @@ class ServerTests(unittest.TestCase):
         core.make_project("Meditation")
         out = io.BytesIO()
         self.assertEqual(server.check(make_session(core), out), 0)
-        self.assertEqual(out.getvalue().decode("utf-8").strip(), "Prism MCP OK: Prism v2.1.2.1, user Ayse Kaya, 2 projects")
+        self.assertEqual(out.getvalue().decode("utf-8").strip(), "Prism MCP OK: Prism v2.1.4.3, user Ayse Kaya, 2 projects")
 
     def test_check_warns_on_other_prism_version(self):
         core = FakeCore()
@@ -52,7 +52,7 @@ class ServerTests(unittest.TestCase):
         out = io.BytesIO()
         self.assertEqual(server.check(make_session(core), out), 0)
         self.assertIn("WARNING", out.getvalue().decode("utf-8"))
-        self.assertIn("v2.1.2.1", out.getvalue().decode("utf-8"))
+        self.assertIn("v2.1.4.3", out.getvalue().decode("utf-8"))
 
     def test_check_reports_missing_user(self):
         core = FakeCore()

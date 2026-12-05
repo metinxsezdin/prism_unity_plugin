@@ -40,6 +40,26 @@ namespace Prism.Unity.Editor.Tests
         }
 
         [Test]
+        public void FindPrismRootPrefersEnvThenNewestPrismPipelineThenLegacy()
+        {
+            var pf = System.IO.Path.Combine(System.IO.Path.GetTempPath(), "PF_" + Guid.NewGuid().ToString("N"));
+            try
+            {
+                Assert.AreEqual(@"D:\Prism", PrismSettings.FindPrismRoot(@"D:\Prism", pf));
+                Assert.AreEqual(PrismSettings.LegacyPrismRoot, PrismSettings.FindPrismRoot(null, pf));
+                foreach (var v in new[] { "v2.1.4", "v2.1.10", "v2.2.0" })
+                    System.IO.Directory.CreateDirectory(System.IO.Path.Combine(pf, "Prism Pipeline", v, "Scripts"));
+                foreach (var v in new[] { "v2.1.4", "v2.1.10" })  // v2.2.0 has no PrismCore.py: not an install
+                    System.IO.File.WriteAllText(System.IO.Path.Combine(pf, "Prism Pipeline", v, "Scripts", "PrismCore.py"), "");
+                Assert.AreEqual(System.IO.Path.Combine(pf, "Prism Pipeline", "v2.1.10"), PrismSettings.FindPrismRoot("", pf));
+            }
+            finally
+            {
+                System.IO.Directory.Delete(pf, true);
+            }
+        }
+
+        [Test]
         public void StartInfoWithoutBindingLeavesProjectEmpty()
         {
             var session = new SessionInfo { UnityPort = 1, PrismPort = 2, Token = "t", UnityPid = 3 };
